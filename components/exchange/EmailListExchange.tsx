@@ -819,7 +819,6 @@ export function EmailListExchange() {
             >
               <option value="marketCap">Market Cap</option>
               <option value="volume">24h Volume</option>
-              <option value="yield">Dividend Yield</option>
               <option value="size">List Size</option>
               <option value="change24h">24h Change</option>
               <option value="pe_ratio">P/E Ratio</option>

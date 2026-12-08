@@ -341,7 +341,7 @@ const EmailClient: React.FC = () => {
                           key={list.id}
                           onClick={() => setActiveList(list.id)}
                           className={`nav-item ${activeList === list.id ? 'active' : ''}`}
-                          title={`${list.subscribers.toLocaleString()} subscribers • ${list.dividendYield}% yield`}
+                          title={`${list.subscribers.toLocaleString()} subscribers`}
                         >
                           {list.icon && <span className="nav-icon">{list.icon}</span>}
                           {!sidebarCollapsed && (
@@ -603,7 +603,7 @@ const EmailClient: React.FC = () => {
                         <p className="app-subtitle">
                           Trade tokenized mailing lists • <del>Earn dividends</del> <AmendmentMark n={1} /> • Build your portfolio
                         </p>
-                        <Amendments items={[AMENDMENT_TEXT.noDividends, AMENDMENT_TEXT.noTrading]} />
+                        <Amendments items={[AMENDMENT_TEXT.noDividends, AMENDMENT_TEXT.noTrading, 'the "Dividend Yield" sort option and the "% yield" tooltip on mailing lists have been removed.']} />
                       </div>
                       <button
                         onClick={() => setShowCreateListModal(true)}
@@ -703,7 +703,7 @@ const EmailClient: React.FC = () => {
                       <p style={{ fontSize: '14px', color: 'var(--email-text-muted)', fontWeight: '300' }}>
                         Manage your tokenized mailing lists, track performance, <del>and monitor dividends</del> <AmendmentMark n={1} />
                       </p>
-                      <Amendments items={[AMENDMENT_TEXT.noDividends]} />
+                      <Amendments items={[AMENDMENT_TEXT.noDividends, 'the "Dividend Yield" sort option and the "% yield" tooltip on mailing lists have been removed.']} />
                     </div>
 
                     {/* Portfolio Stats */}
