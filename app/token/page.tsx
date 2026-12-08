@@ -8,7 +8,7 @@ export default function TokenPage() {
   return (
     <div className="token-page">
       <div className="token-container">
-        <Amendments items={[AMENDMENT_TEXT.noDividends, AMENDMENT_TEXT.noOffer, AMENDMENT_TEXT.noTrading]} />
+        <Amendments items={[AMENDMENT_TEXT.noDividends, AMENDMENT_TEXT.noOffer, AMENDMENT_TEXT.noTrading, 'unused code containing old offer wording removed.']} />
         {/* Hero Section */}
         <section className="token-hero">
           <h1><span style={{color: '#ffffff'}}>The</span> <span style={{color: '#ef4444'}}>Bitcoin</span> Email <span style={{color: '#ffffff'}}>Token</span></h1>
