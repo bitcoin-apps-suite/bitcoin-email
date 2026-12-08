@@ -1,12 +1,17 @@
 # Bitcoin Email - Development Tasks & Token Rewards
 
+<a id="amendments"></a>
+> **Amendments**
+>
+> 1. Amendment 1, 8 Dec 2026: The Bitcoin Corporation Ltd pays no dividends, revenue share or profit share to token holders, and our app tokens carry no equity, dividend, revenue or ownership rights. Lines that said otherwise are struck through.
+
 ## Token Distribution Rules
 - **Total Supply**: 1 Billion $BMAIL tokens
 - **Community Pool**: 490M tokens (49% - HARD CAP)
 - **Max Per Task**: 10M tokens (1% of total supply)
 - **Team Reserve**: 510M tokens (51%)
 
-## Major Features (10M tokens each - 1% equity)
+## Major Features (10M tokens each ~~- 1% equity~~ [[A1]](#amendments))
 
 ### Issue #1: Blockchain Email Storage System
 - **Reward**: 10,000,000 $BMAIL (1%)
@@ -53,7 +58,7 @@
   - Trading mechanisms
   - Royalty system
 
-## Minor Features (5M tokens each - 0.5% equity)
+## Minor Features (5M tokens each ~~- 0.5% equity~~ [[A1]](#amendments))
 
 ### Issue #6: Advanced Search & Filters
 - **Reward**: 5,000,000 $BMAIL (0.5%)
@@ -100,7 +105,7 @@
   - Code examples
   - Authentication guide
 
-## Maintenance Tasks (2M tokens each - 0.2% equity)
+## Maintenance Tasks (2M tokens each ~~- 0.2% equity~~ [[A1]](#amendments))
 
 ### Issue #11: Unit Test Coverage (80%)
 - **Reward**: 2,000,000 $BMAIL (0.2%)

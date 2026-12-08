@@ -6,6 +6,7 @@ import { ConnectionBadge } from '@/components/ConnectionBadge';
 import { ConnectionsModal } from '@/components/ConnectionsModal';
 import { useRouter } from 'next/navigation';
 import './portfolio.mobile.css';
+import { Amendments, AmendmentMark, AMENDMENT_TEXT } from '@/components/Amendments';
 
 export default function PortfolioPage() {
   const router = useRouter();
@@ -219,7 +220,7 @@ export default function PortfolioPage() {
               
               <div>
                 <div className="flex justify-between mb-1">
-                  <span className="text-gray-400 text-xs">Monthly Dividends</span>
+                  <span className="text-gray-400 text-xs"><del>Monthly Dividends</del> <AmendmentMark n={1} /></span>
                   <span className="text-green-400 text-sm font-light">${(totalDividends * 30).toFixed(2)}</span>
                 </div>
                 <div className="w-full bg-gray-800 rounded-full h-1.5">
@@ -321,14 +322,15 @@ export default function PortfolioPage() {
         {/* Main Content Area */}
         <div className="flex-1 overflow-y-auto">
           <div style={{ padding: '24px' }}>
+            <Amendments items={[AMENDMENT_TEXT.noDividends, AMENDMENT_TEXT.noOffer]} />
             {/* Portfolio Header */}
             <div style={{ marginBottom: '32px' }}>
               <h2 style={{ fontSize: '32px', fontWeight: '300', marginBottom: '8px' }}>
-                <span style={{ color: 'var(--email-red-primary)' }}>Investment</span>{' '}
-                <span style={{ color: 'white' }}>Portfolio</span>
+                <span style={{ color: 'var(--email-red-primary)' }}><del>Investment</del></span>{' '}
+                <span style={{ color: 'white' }}>Portfolio</span> <AmendmentMark n={2} />
               </h2>
               <p style={{ fontSize: '14px', color: 'var(--email-text-muted)', fontWeight: '300' }}>
-                Track performance, manage positions, and monitor dividend yields
+                <del>Track performance, manage positions, and monitor dividend yields</del> <AmendmentMark n={1} />
               </p>
             </div>
 
@@ -341,8 +343,8 @@ export default function PortfolioPage() {
             }}>
               {[
                 { label: 'Total Portfolio Value', value: `$${totalPortfolioValue.toFixed(2)}`, change: '+15.2%', color: 'white' },
-                { label: 'Monthly Dividends', value: `$${(totalDividends * 30).toFixed(2)}`, change: '+8.3%', color: '#4ade80' },
-                { label: 'Average Yield', value: '6.5% APY', change: '+0.8%', color: '#fbbf24' },
+                { label: <><del>Monthly Dividends</del> <AmendmentMark n={1} /></>, value: `$${(totalDividends * 30).toFixed(2)}`, change: '+8.3%', color: '#4ade80' },
+                { label: <><del>Average Yield</del> <AmendmentMark n={1} /></>, value: <><del>6.5% APY</del> <AmendmentMark n={1} /></>, change: '+0.8%', color: '#fbbf24' },
                 { label: 'Total Positions', value: mailingLists.length, change: '+2', color: '#3b82f6' }
               ].map((stat, idx) => (
                 <div
@@ -573,10 +575,10 @@ export default function PortfolioPage() {
                   <div style={{ marginBottom: '12px' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '4px' }}>
                       <span style={{ fontSize: '10px', color: 'var(--email-text-muted)', fontWeight: '300' }}>
-                        Dividend Yield
+                        <del>Dividend Yield</del> <AmendmentMark n={1} />
                       </span>
                       <span style={{ fontSize: '10px', color: '#fbbf24', fontWeight: '300' }}>
-                        {list.dividendYield}% APY
+                        <del>{list.dividendYield}% APY</del>
                       </span>
                     </div>
                     <div style={{ 

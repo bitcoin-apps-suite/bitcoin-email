@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import './contributions.css';
+import { Amendments, AmendmentMark, AMENDMENT_TEXT } from '../../components/Amendments';
 
 interface GitHubContributor {
   login: string;
@@ -410,7 +411,8 @@ const ContributionsPage: React.FC = () => {
         {activeTab === 'tasks' && (
           <div className="content-section">
             <h2>Available Tasks</h2>
-            <p>Claim a task by connecting your GitHub account and HandCash wallet. Maximum 1% equity (10M tokens) per task.</p>
+            <Amendments items={[AMENDMENT_TEXT.noDividends]} />
+            <p>Claim a task by connecting your GitHub account and HandCash wallet. <del>Maximum 1% equity (10M tokens) per task.</del> <AmendmentMark n={1} /></p>
             
             <div className="task-sections">
               <div className="task-tier">
