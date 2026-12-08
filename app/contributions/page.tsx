@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import './contributions.css';
+import { Amendments, AmendmentMark, AMENDMENT_TEXT } from '../../components/Amendments';
 
 interface GitHubContributor {
   login: string;
@@ -73,7 +74,7 @@ const AVAILABLE_TASKS = {
     { id: 'mobile-app', title: 'React Native Mobile App', description: 'Full-featured iOS/Android mobile application', tokens: 2_500_000, claimed: false, claimedBy: null, githubIssue: 'TBD' },
     { id: 'nft-marketplace', title: 'Email List NFT Marketplace', description: 'Complete NFT minting and trading system for email lists', tokens: 2_500_000, claimed: false, claimedBy: null, githubIssue: 'TBD' },
     { id: 'ai-spam-filter', title: 'AI-Powered Spam Detection', description: 'Machine learning spam filter with blockchain verification', tokens: 2_500_000, claimed: false, claimedBy: null, githubIssue: 'TBD' },
-    { id: 'defi-integration', title: 'DeFi Yield Generation', description: 'Integrate DeFi protocols for email list revenue sharing', tokens: 2_500_000, claimed: false, claimedBy: null, githubIssue: 'TBD' },
+    { id: 'defi-integration', title: 'DeFi Integration', description: 'Integrate DeFi protocols with email lists', tokens: 2_500_000, claimed: false, claimedBy: null, githubIssue: 'TBD' },
     { id: 'ipfs-attachments', title: 'IPFS Attachment Storage', description: 'Decentralized file storage for email attachments', tokens: 2_500_000, claimed: false, claimedBy: null, githubIssue: 'TBD' },
     { id: 'desktop-app', title: 'Electron Desktop Application', description: 'Native desktop app for Windows/Mac/Linux', tokens: 2_500_000, claimed: false, claimedBy: null, githubIssue: 'TBD' },
     { id: 'calendar-integration', title: 'Blockchain Calendar System', description: 'Decentralized calendar with smart contract events', tokens: 2_500_000, claimed: false, claimedBy: null, githubIssue: 'TBD' }
@@ -410,7 +411,8 @@ const ContributionsPage: React.FC = () => {
         {activeTab === 'tasks' && (
           <div className="content-section">
             <h2>Available Tasks</h2>
-            <p>Claim a task by connecting your GitHub account and HandCash wallet. Maximum 1% equity (10M tokens) per task.</p>
+            <Amendments items={[AMENDMENT_TEXT.noDividends, 'a task title and description that described yield generation and revenue sharing have been rewritten.']} />
+            <p>Claim a task by connecting your GitHub account and HandCash wallet. <del>Maximum 1% equity (10M tokens) per task.</del> <AmendmentMark n={1} /></p>
             
             <div className="task-sections">
               <div className="task-tier">

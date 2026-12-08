@@ -237,6 +237,9 @@ export function CreateListModal({ onClose }: CreateListModalProps) {
                 <p className="text-gray-500 text-sm mt-2">
                   Percentage of email revenue distributed to shareholders
                 </p>
+                <p className="text-gray-500 text-xs mt-1">
+                  A tool for recording revenue-share arrangements you set up privately. bCorp doesn&apos;t offer, sell, arrange or advise on them; you&apos;re responsible for complying with the law that applies to you.
+                </p>
               </div>
 
               <div>

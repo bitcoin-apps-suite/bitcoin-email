@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import Image from 'next/image';
 import './spam.css';
+import { Amendments, AmendmentMark, AMENDMENT_TEXT } from '@/components/Amendments';
 
 const SpamSignupPage: React.FC = () => {
   const [email, setEmail] = useState('');
@@ -115,7 +116,7 @@ const SpamSignupPage: React.FC = () => {
                   <li>🍖 Fresh BTC mockery, served hot</li>
                   <li>📊 Actual scaling updates (50,000+ TPS)</li>
                   <li>💼 Bitcoin Email job opportunities</li>
-                  <li>🚀 Project updates & investor news</li>
+                  <li><del>🚀 Project updates & investor news</del> <AmendmentMark n={2} /></li>
                   <li>😄 Daily doses of blockchain reality</li>
                 </ul>
               </div>
@@ -196,8 +197,8 @@ const SpamSignupPage: React.FC = () => {
           </div>
           <div className="feature-card">
             <div className="feature-icon">📈</div>
-            <h4>Investor Updates</h4>
-            <p>Be first to know about funding rounds and token distribution</p>
+            <h4><del>Investor Updates</del> <AmendmentMark n={2} /></h4>
+            <p><del>Be first to know about funding rounds and token distribution</del> <AmendmentMark n={2} /></p>
           </div>
         </div>
 
@@ -296,35 +297,9 @@ const SpamSignupPage: React.FC = () => {
           </div>
         </div>
 
-        {/* Social Proof */}
+        {/* Social proof removed 8 Dec 2026, see Amendments */}
         <div className="social-proof">
-          <h3>What People Are Saying:</h3>
-          <div className="testimonials">
-            <div className="testimonial">
-              <p>"I sold my cat to pay for a BTC transaction. Luke Dashjr offered to eat it. Now I read SPAM instead."</p>
-              <span>- Reformed Maxi, Cat Owner</span>
-            </div>
-            <div className="testimonial">
-              <p>"Spent 3 years arguing about OP_CAT activation. BSV just has it. My therapist subscribes to SPAM now."</p>
-              <span>- Former Core Developer</span>
-            </div>
-            <div className="testimonial">
-              <p>"My Lightning channel closed during my wedding. The on-chain fee was more than the honeymoon. SPAM saved my marriage."</p>
-              <span>- Lightning Network Refugee</span>
-            </div>
-            <div className="testimonial">
-              <p>"I run 47 Raspberry Pi nodes to 'verify don't trust.' They all crashed opening this email. 10/10 would crash again."</p>
-              <span>- Node Runner #58,291</span>
-            </div>
-            <div className="testimonial">
-              <p>"Waited 6 months for Taproot Wizards to do something. They made JPEGs. SPAM delivers actual content daily."</p>
-              <span>- Ordinals Victim</span>
-            </div>
-            <div className="testimonial">
-              <p>"I mortgaged my house to inscribe a monkey JPEG. The fee was $4,800. The monkey is racist. SPAM is free."</p>
-              <span>- NFT 'Investor'</span>
-            </div>
-          </div>
+          <Amendments items={['example success stories removed. They were illustrations, not real users.', AMENDMENT_TEXT.noOffer]} />
         </div>
       </div>
 

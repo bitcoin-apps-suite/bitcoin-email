@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import Taskbar from '@/components/Taskbar';
 import { ConnectionBadge } from '@/components/ConnectionBadge';
 import { ConnectionsModal } from '@/components/ConnectionsModal';
+import { Amendments, AmendmentMark, AMENDMENT_TEXT } from '@/components/Amendments';
 
 export default function TokenizePage() {
   const [step, setStep] = useState(1);
@@ -253,7 +254,7 @@ export default function TokenizePage() {
                 <span className="text-white font-medium">${totalPortfolioValue.toFixed(2)}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-gray-400 text-sm">Total Dividends</span>
+                <span className="text-gray-400 text-sm"><del>Total Dividends</del> <AmendmentMark n={1} /></span>
                 <span className="text-green-400 font-medium">${totalDividends.toFixed(4)}</span>
               </div>
               <div className="flex justify-between">
@@ -304,9 +305,9 @@ export default function TokenizePage() {
                             <p className="text-white font-medium text-sm">${list.value.toFixed(2)}</p>
                           </div>
                           <div className="text-right">
-                            <p className="text-gray-400 text-xs">Yield</p>
+                            <p className="text-gray-400 text-xs"><del>Yield</del> <AmendmentMark n={1} /></p>
                             <p className="text-yellow-400 text-xs font-medium">
-                              {list.dividendYield}% APY
+                              <del>{list.dividendYield}% APY</del>
                             </p>
                           </div>
                         </div>
@@ -377,7 +378,8 @@ export default function TokenizePage() {
             {/* Page Header */}
             <div className="mb-8">
               <h1 className="text-4xl font-bold mb-2">Tokenize Mailing List</h1>
-              <p className="text-gray-400">Convert your email list into a tradeable NFT with revenue sharing</p>
+              <p className="text-gray-400"><del>Convert your email list into a tradeable NFT with revenue sharing</del> <AmendmentMark n={1} /> <AmendmentMark n={3} /></p>
+              <Amendments items={[AMENDMENT_TEXT.noDividends, AMENDMENT_TEXT.noOffer, AMENDMENT_TEXT.noTrading]} />
             </div>
 
         {/* Progress Steps */}
@@ -637,11 +639,11 @@ export default function TokenizePage() {
               </div>
 
               <div>
-                <h3 className="text-lg font-semibold mb-4">Revenue Sharing</h3>
+                <h3 className="text-lg font-semibold mb-4"><del>Revenue Sharing</del> <AmendmentMark n={1} /></h3>
                 <div className="grid grid-cols-2 gap-4">
                   <div>
                     <label className="block text-sm font-medium text-gray-300 mb-2">
-                      Dividend Percentage
+                      <del>Dividend Percentage</del> <AmendmentMark n={1} />
                     </label>
                     <div className="flex items-center gap-2">
                       <input
@@ -655,7 +657,7 @@ export default function TokenizePage() {
                       />
                       <span className="text-white font-medium w-12">{tokenizeData.dividendPercentage}%</span>
                     </div>
-                    <p className="text-gray-500 text-xs mt-1">% of revenue distributed to shareholders</p>
+                    <p className="text-gray-500 text-xs mt-1"><del>% of revenue distributed to shareholders</del> <AmendmentMark n={1} /></p>
                   </div>
 
                   <div>
@@ -677,18 +679,18 @@ export default function TokenizePage() {
               </div>
 
               <div className="bg-blue-900/20 border border-blue-600/50 rounded-lg p-4">
-                <h4 className="text-blue-400 font-semibold mb-2">Projected Returns</h4>
+                <h4 className="text-blue-400 font-semibold mb-2"><del>Projected Returns</del> <AmendmentMark n={2} /></h4>
                 <div className="grid grid-cols-3 gap-4 text-sm">
                   <div>
                     <p className="text-gray-400">Est. Monthly Revenue</p>
                     <p className="text-white font-medium">1,000 BSV</p>
                   </div>
                   <div>
-                    <p className="text-gray-400">Shareholder Payout</p>
+                    <p className="text-gray-400"><del>Shareholder Payout</del> <AmendmentMark n={1} /></p>
                     <p className="text-white font-medium">{(1000 * tokenizeData.dividendPercentage / 100).toFixed(0)} BSV</p>
                   </div>
                   <div>
-                    <p className="text-gray-400">Est. APY</p>
+                    <p className="text-gray-400"><del>Est. APY</del> <AmendmentMark n={2} /></p>
                     <p className="text-green-400 font-medium">
                       {((1000 * tokenizeData.dividendPercentage / 100 * 12) / (tokenizeData.totalShares * tokenizeData.initialPrice) * 100).toFixed(1)}%
                     </p>
@@ -790,7 +792,7 @@ export default function TokenizePage() {
                     />
                     <div>
                       <p className="text-white">Auto-Reinvest</p>
-                      <p className="text-gray-500 text-xs">Automatic dividend reinvestment</p>
+                      <p className="text-gray-500 text-xs"><del>Automatic dividend reinvestment</del> <AmendmentMark n={1} /></p>
                     </div>
                   </label>
 
@@ -802,7 +804,7 @@ export default function TokenizePage() {
                       className="w-5 h-5 rounded bg-gray-800 border-gray-600 text-red-600 focus:ring-red-500"
                     />
                     <div>
-                      <p className="text-white">Compound Dividends</p>
+                      <p className="text-white"><del>Compound Dividends</del> <AmendmentMark n={1} /></p>
                       <p className="text-gray-500 text-xs">Compound interest on payouts</p>
                     </div>
                   </label>
@@ -932,7 +934,7 @@ export default function TokenizePage() {
                     <p className="text-white font-medium">{(tokenizeData.totalShares * tokenizeData.initialPrice).toFixed(2)} BSV</p>
                   </div>
                   <div>
-                    <p className="text-gray-400 text-sm">Dividend Rate</p>
+                    <p className="text-gray-400 text-sm"><del>Dividend Rate</del> <AmendmentMark n={1} /></p>
                     <p className="text-yellow-400 font-medium">{tokenizeData.dividendPercentage}%</p>
                   </div>
                   <div>
@@ -961,7 +963,7 @@ export default function TokenizePage() {
                 <ul className="list-disc list-inside text-gray-400 text-sm space-y-1">
                   <li>Payout address (permanently encoded in NFT metadata)</li>
                   <li>Total share supply</li>
-                  <li>Dividend percentage</li>
+                  <li><del>Dividend percentage</del> <AmendmentMark n={1} /></li>
                   <li>Smart contract type and restrictions</li>
                 </ul>
               </div>
@@ -1046,8 +1048,9 @@ export default function TokenizePage() {
             </button>
           ) : (
             <button
-              onClick={handleTokenize}
-              disabled={!tokenizeData.termsAccepted || !tokenizeData.payoutAddress}
+              // Not offered (Amendment 3, 8 Dec 2026). handleTokenize was a console.log stub.
+              disabled
+              title="Not offered (Amendment 3, 8 Dec 2026)"
               style={{
                 padding: '8px 20px',
                 background: (!tokenizeData.termsAccepted || !tokenizeData.payoutAddress)
@@ -1075,7 +1078,7 @@ export default function TokenizePage() {
                 }
               }}
             >
-              Deploy NFT to Blockchain
+              <del>Deploy NFT to Blockchain</del> Not offered
             </button>
           )}
             </div>

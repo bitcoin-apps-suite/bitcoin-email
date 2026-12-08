@@ -3,6 +3,7 @@
 import React from 'react';
 import '../marketing.css';
 import './dark.css';
+import { Amendments } from '@/components/Amendments';
 
 const DarkMarketingPage: React.FC = () => {
   return (
@@ -201,54 +202,10 @@ const DarkMarketingPage: React.FC = () => {
         </div>
       </section>
 
-      {/* Testimonials Section */}
+      {/* Testimonials removed 8 Dec 2026, see Amendments */}
       <section className="testimonials-section">
         <div className="section-container">
-          <h2 className="section-title">TRUSTED BY INNOVATORS</h2>
-          
-          <div className="testimonials-grid">
-            <div className="testimonial">
-              <div className="testimonial-content">
-                "Bitcoin Email represents the future of digital communication. 
-                Finally, email that respects privacy and enables true peer-to-peer value transfer."
-              </div>
-              <div className="testimonial-author">
-                <div className="author-avatar"></div>
-                <div className="author-info">
-                  <div className="author-name">Dr. Sarah Chen</div>
-                  <div className="author-title">Cryptography Researcher, MIT</div>
-                </div>
-              </div>
-            </div>
-            
-            <div className="testimonial">
-              <div className="testimonial-content">
-                "The pay-to-send model has completely eliminated spam in my inbox. 
-                I'm finally back in control of my communications."
-              </div>
-              <div className="testimonial-author">
-                <div className="author-avatar"></div>
-                <div className="author-info">
-                  <div className="author-name">Marcus Rodriguez</div>
-                  <div className="author-title">CEO, TechFlow Ventures</div>
-                </div>
-              </div>
-            </div>
-            
-            <div className="testimonial">
-              <div className="testimonial-content">
-                "Seamlessly sending Bitcoin payments through email has revolutionized 
-                how our team handles micropayments and invoicing."
-              </div>
-              <div className="testimonial-author">
-                <div className="author-avatar"></div>
-                <div className="author-info">
-                  <div className="author-name">Alex Thompson</div>
-                  <div className="author-title">Founder, Digital Assets Co.</div>
-                </div>
-              </div>
-            </div>
-          </div>
+          <Amendments items={['example success stories removed. They were illustrations, not real users.']} />
         </div>
       </section>
 

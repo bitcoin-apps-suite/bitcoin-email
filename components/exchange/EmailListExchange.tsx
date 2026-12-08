@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import './exchange.mobile.css';
+import { Amendments, AmendmentMark, AMENDMENT_TEXT } from '../Amendments';
 
 interface EmailListNFT {
   id: string;
@@ -710,7 +711,7 @@ export function EmailListExchange() {
           padding: '16px',
           boxShadow: 'inset 0 1px 0 rgba(255, 255, 255, 0.05)'
         }}>
-          <p className="text-gray-400 text-xs uppercase tracking-wider">Avg. Yield</p>
+          <p className="text-gray-400 text-xs uppercase tracking-wider"><del>Avg. Yield</del> <AmendmentMark n={1} /></p>
           <p className="text-xl font-light text-white">6.82%</p>
           <p className="text-gray-400 text-xs">APY</p>
         </div>
@@ -818,7 +819,6 @@ export function EmailListExchange() {
             >
               <option value="marketCap">Market Cap</option>
               <option value="volume">24h Volume</option>
-              <option value="yield">Dividend Yield</option>
               <option value="size">List Size</option>
               <option value="change24h">24h Change</option>
               <option value="pe_ratio">P/E Ratio</option>
@@ -955,7 +955,7 @@ export function EmailListExchange() {
                   Volume 24h
                 </th>
                 <th className="px-4 py-3 text-right text-xs font-light text-gray-400 uppercase tracking-wider">
-                  Yield %
+                  <del>Yield %</del> <AmendmentMark n={1} />
                 </th>
                 <th className="px-4 py-3 text-right text-xs font-light text-gray-400 uppercase tracking-wider">
                   P/E
@@ -1052,7 +1052,7 @@ export function EmailListExchange() {
                     </div>
                   </td>
                   <td className="px-4 py-3 whitespace-nowrap text-right">
-                    <div className="text-yellow-400 font-light">{list.dividendYield.toFixed(1)}%</div>
+                    <div className="text-yellow-400 font-light"><del>{list.dividendYield.toFixed(1)}%</del></div>
                   </td>
                   <td className="px-4 py-3 whitespace-nowrap text-right">
                     <div className="text-gray-300 text-xs">{list.pe_ratio.toFixed(1)}</div>

@@ -13,6 +13,7 @@ import { ConnectionsModal } from './ConnectionsModal';
 import { EmailListExchange } from './exchange/EmailListExchange';
 import { ListMarketplace } from './exchange/ListMarketplace';
 import { CreateListModal } from './exchange/CreateListModal';
+import { Amendments, AmendmentMark, AMENDMENT_TEXT } from './Amendments';
 
 const EmailClient: React.FC = () => {
   const router = useRouter();
@@ -340,7 +341,7 @@ const EmailClient: React.FC = () => {
                           key={list.id}
                           onClick={() => setActiveList(list.id)}
                           className={`nav-item ${activeList === list.id ? 'active' : ''}`}
-                          title={`${list.subscribers.toLocaleString()} subscribers • ${list.dividendYield}% yield`}
+                          title={`${list.subscribers.toLocaleString()} subscribers`}
                         >
                           {list.icon && <span className="nav-icon">{list.icon}</span>}
                           {!sidebarCollapsed && (
@@ -364,7 +365,7 @@ const EmailClient: React.FC = () => {
                                   color: '#4ade80',
                                   fontWeight: '600'
                                 }}>
-                                  {list.dividendYield}%
+                                  <del>{list.dividendYield}%</del>
                                 </span>
                               </div>
                             </>
@@ -508,7 +509,7 @@ const EmailClient: React.FC = () => {
                             <span className="stat-value">$12,450</span>
                           </div>
                           <div className="stat-item">
-                            <span className="stat-label">Total Dividends</span>
+                            <span className="stat-label"><del>Total Dividends</del> <AmendmentMark n={1} /></span>
                             <span className="stat-value" style={{ color: '#4ade80' }}>+$342</span>
                           </div>
                           <div className="stat-item">
@@ -600,8 +601,9 @@ const EmailClient: React.FC = () => {
                           <span className="bitcoin-text">Bitcoin</span> Email Lists Exchange
                         </h1>
                         <p className="app-subtitle">
-                          Trade tokenized mailing lists • Earn dividends • Build your portfolio
+                          Trade tokenized mailing lists • <del>Earn dividends</del> <AmendmentMark n={1} /> • Build your portfolio
                         </p>
+                        <Amendments items={[AMENDMENT_TEXT.noDividends, AMENDMENT_TEXT.noTrading, 'the "Dividend Yield" sort option and the "% yield" tooltip on mailing lists have been removed.']} />
                       </div>
                       <button
                         onClick={() => setShowCreateListModal(true)}
@@ -699,8 +701,9 @@ const EmailClient: React.FC = () => {
                         <span style={{ color: 'white' }}>Portfolio</span>
                       </h2>
                       <p style={{ fontSize: '14px', color: 'var(--email-text-muted)', fontWeight: '300' }}>
-                        Manage your tokenized mailing lists, track performance, and monitor dividends
+                        Manage your tokenized mailing lists, track performance, <del>and monitor dividends</del> <AmendmentMark n={1} />
                       </p>
+                      <Amendments items={[AMENDMENT_TEXT.noDividends, 'the "Dividend Yield" sort option and the "% yield" tooltip on mailing lists have been removed.']} />
                     </div>
 
                     {/* Portfolio Stats */}
@@ -711,7 +714,7 @@ const EmailClient: React.FC = () => {
                         <p style={{ fontSize: '12px', color: '#4ade80', marginTop: '4px', fontWeight: '300' }}>+15.2% this month</p>
                       </div>
                       <div style={{ background: 'var(--email-background-secondary)', padding: '20px', borderRadius: '12px', border: '1px solid var(--email-border)' }}>
-                        <p style={{ fontSize: '12px', color: 'var(--email-text-muted)', marginBottom: '4px', fontWeight: '300' }}>Total Dividends Earned</p>
+                        <p style={{ fontSize: '12px', color: 'var(--email-text-muted)', marginBottom: '4px', fontWeight: '300' }}><del>Total Dividends Earned</del> <AmendmentMark n={1} /></p>
                         <p style={{ fontSize: '24px', fontWeight: '300', color: '#4ade80' }}>$342</p>
                         <p style={{ fontSize: '12px', color: 'var(--email-text-muted)', marginTop: '4px', fontWeight: '300' }}>Last 30 days</p>
                       </div>
@@ -815,8 +818,8 @@ const EmailClient: React.FC = () => {
                               </p>
                             </div>
                             <div>
-                              <p style={{ fontSize: '11px', color: 'var(--email-text-muted)', marginBottom: '2px', fontWeight: '300' }}>Dividend Yield</p>
-                              <p style={{ fontSize: '14px', color: '#fbbf24', fontWeight: '300' }}>{list.dividendYield}% APY</p>
+                              <p style={{ fontSize: '11px', color: 'var(--email-text-muted)', marginBottom: '2px', fontWeight: '300' }}><del>Dividend Yield</del> <AmendmentMark n={1} /></p>
+                              <p style={{ fontSize: '14px', color: '#fbbf24', fontWeight: '300' }}><del>{list.dividendYield}% APY</del></p>
                             </div>
                           </div>
 
